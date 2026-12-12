@@ -63,7 +63,7 @@ docker run -p 8080:80 ghcr.io/huggingface/text-embeddings-inference:1.9.2 \
 
 ### Proxy
 
-Source builds require Rust 1.100.0 or later.
+Source builds require Rust 1.100.1 or later.
 
 ```bash
 # Development
