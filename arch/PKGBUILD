@@ -5,6 +5,7 @@ pkgdesc='Reranking and embedding proxy for Hugging Face TEI'
 arch=('x86_64')
 url='https://github.com/delfianto/tei-proxy'
 license=('MIT')
+groups=('tc')
 depends=('glibc' 'libgcc' 'ca-certificates')
 provides=("tei-proxy-bin=$pkgver-$pkgrel")
 conflicts=('tei-proxy-bin')
