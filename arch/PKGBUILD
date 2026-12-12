@@ -1,5 +1,5 @@
 pkgname=tei-proxy
-pkgver=0.3.1
+pkgver=0.3.1.tc
 pkgrel=2
 pkgdesc='Reranking and embedding proxy for Hugging Face TEI'
 arch=('x86_64')
