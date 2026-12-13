@@ -1,10 +1,35 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository. `CLAUDE.md` is a symlink to `AGENTS.md`; the same guidance applies to all AI coding agents.
+# Working on tei-proxy
 
 ## Project
 
 Rust proxy bridging Open WebUI to HuggingFace Text Embeddings Inference (TEI): translates rerank requests into TEI's native format and passes embeddings through. It exists because TEI has no standard rerank API — tracked in TEI issue #683, implemented in unmerged PR #797 (milestone v1.10.0). The proxy deliberately mirrors PR #797's endpoint paths and response shapes so clients migrate transparently once TEI ships them natively. Re-check that PR's merge status before extending rerank features.
+
+## Rust builds
+
+Run commands from the repository root. Use `cargo check` for quick feedback.
+
+| Task | Command |
+| --- | --- |
+| Build for development | `just build --debug` |
+| Run `tei-proxy` in development | `just run` followed by program arguments |
+| Build with moderate optimization and incremental compilation | `just fast` |
+| Run the optimized local build | `cargo run --profile fast --bin tei-proxy -- <args>` |
+| Build for distribution with UPX | `just build` |
+
+The optional `fast` profile skips LTO and UPX. It creates separate artifacts
+under `target/fast/`. Keep `just install` on the release build.
+
+Keep CPU and linker flags in Cargo configuration. Switching `RUSTFLAGS`
+between commands can force a rebuild. For slow builds, start with
+`cargo build --timings` and check `sccache --show-stats` when available.
+
+In the shared checkout, local dev and test builds use incremental compilation.
+The 20 GiB limit applies only to `sccache`. Weekly cleanup removes
+incremental state after 7 days without writes and other intermediates after
+30 days. Avoid routine `cargo clean` calls so the next build can reuse work.
+
+Use `cargo test -- --test-threads=1` for the local suite. For `just full-gate`,
+set `RUST_TEST_THREADS=1` so the config tests run serially.
 
 ## Commands
 
